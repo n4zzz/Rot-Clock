@@ -1,3 +1,98 @@
 body {
-    background-image: url('bg.jpg');
+    font-family: "Comic Sans MS", "Comic Sans", cursive;
+    background-image: url('bg.jpg'); 
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: #FF00FF;
+    max-width: 700px;
+    margin: 40px auto;
+    border: 5px dashed #b300ff; 
+    padding: 20px;
+}
+
+h1 {
+    color: #00FFFF; 
+    text-align: center;
+    text-shadow: 3px 3px 0 #FF00FF; 
+    animation: blink 1s step-start infinite; 
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+
+input[type="text"], input[type="date"], button, .item-list li a {
+    border: 3px solid #00FFFF;
+    padding: 10px;
+    margin: 5px;
+    background-color: #008080;
+    color: #FFFF00;
+    font-family: inherit;
+    font-size: 1.1em;
+    box-shadow: 5px 5px 0px #000000;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+
+.item-list li button {
+    background-color: #FFFF00;
+    color: #FF00FF;
+    font-weight: bold;
+    padding: 5px 8px;
+    font-size: 1em;
+}
+
+
+button:hover, .item-list li a:hover, .item-list li button:hover {
+    background-color: #FF00FF;
+    color: #000000;
+    box-shadow: 2px 2px 0px #000000;
+    transform: translate(3px, 3px);
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><text font-size="28" y="28" fill="red">🔪</text></svg>') 16 16, pointer; 
+}
+
+.item-list {
+    padding: 0;
+}
+
+.item-list li {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    margin: 15px 0;
+    padding: 15px;
+    border: 4px double #FF00FF;
+    border-radius: 0;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    transition: transform 0.1s;
+}
+
+.item-list li > div:first-child {
+    flex-grow: 1;
+}
+
+
+.status-green { 
+    background-color: #00AA00; 
+    color: white; 
+}
+.status-gold { 
+    background-color: #FFA500; 
+    color: black; 
+    border-color: #000000;
+}
+.status-red { 
+    background-color: #FF0000; 
+    font-weight: bold;
+    border-color: white;
+    color: white;
+}
+
+#itemName::placeholder {
+    color: white;
 }
