@@ -1,6 +1,5 @@
 const generateId = () => Date.now().toString();
 
-
 function getRotStatus(expiryDateString) {
     const today = new Date();
     const expiry = new Date(expiryDateString);
@@ -57,8 +56,6 @@ function generateCalendarLink(itemName, expiryDateString) {
     return url;
 }
 
-
-
 function getStoredItems() {
     const itemsJson = localStorage.getItem('rotClockItems');
     return itemsJson ? JSON.parse(itemsJson) : [];
@@ -88,21 +85,24 @@ window.deleteItem = function(id) {
     loadItems();
 }
 
-
-
 function renderItem(item) {
-    const list = document.getElementById('rotList');
+    const list = document.getElementById('rotList'); //
     
     const status = getRotStatus(item.expiry); 
     const calendarLink = generateCalendarLink(item.name, item.expiry); 
+
+    // CHANGE: Format the YYYY-MM-DD string to DD/MM/YY
+    const [year, month, day] = item.expiry.split('-');
+    const formattedDate = `${day}/${month}/${year.slice(-2)}`;
 
     const li = document.createElement('li');
     li.id = `item-${item.id}`;
     li.className = `status-${status.color.replace('darkorange', 'red')}`; 
     
+    // UPDATED: Used formattedDate instead of item.expiry below
     li.innerHTML = `
         <div>
-            <strong>${item.name}</strong> (Expires: ${item.expiry})
+            <strong>${item.name}</strong> (Expires: ${formattedDate}) 
             <br>
             <small>${status.message}</small>
         </div>
@@ -124,8 +124,6 @@ function loadItems() {
 
     items.forEach(renderItem);
 }
-
-
 
 document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('addItemForm').addEventListener('submit', function(event) {
